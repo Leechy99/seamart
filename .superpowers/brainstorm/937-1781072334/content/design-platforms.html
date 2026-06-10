@@ -1,0 +1,99 @@
+<h2>🔌 平台插件集成方案</h2>
+<p class="subtitle">各电商平台API对接方式概览</p>
+
+<div class="section">
+<h3>平台对接方式</h3>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+  <tr style="background:#4A90D9;color:white">
+    <th style="padding:12px;text-align:left">平台</th>
+    <th style="padding:12px;text-align:left">API类型</th>
+    <th style="padding:12px;text-align:left">对接难度</th>
+    <th style="padding:12px;text-align:left">覆盖功能</th>
+  </tr>
+  <tr style="background:#f9f9f9">
+    <td style="padding:10px"><strong>淘宝/天猫</strong></td>
+    <td style="padding:10px">淘宝开放平台 TOP API</td>
+    <td style="padding:10px"><span style="background:#50C878;color:white;padding:2px 8px;border-radius:10px">简单</span></td>
+    <td style="padding:10px">商品·订单·物流·评价</td>
+  </tr>
+  <tr>
+    <td style="padding:10px"><strong>京东</strong></td>
+    <td style="padding:10px">京东开放平台 API</td>
+    <td style="padding:10px"><span style="background:#F39C12;color:white;padding:2px 8px;border-radius:10px">中等</span></td>
+    <td style="padding:10px">商品·订单·物流·评价</td>
+  </tr>
+  <tr style="background:#f9f9f9">
+    <td style="padding:10px"><strong>拼多多</strong></td>
+    <td style="padding:10px">拼多多开放平台 API</td>
+    <td style="padding:10px"><span style="background:#F39C12;color:white;padding:2px 8px;border-radius:10px">中等</span></td>
+    <td style="padding:10px">商品·订单·物流·退款</td>
+  </tr>
+  <tr>
+    <td style="padding:10px"><strong>抖音小店</strong></td>
+    <td style="padding:10px">抖音电商开放平台</td>
+    <td style="padding:10px"><span style="background:#E74C3C;color:white;padding:2px 8px;border-radius:10px">较难</span></td>
+    <td style="padding:10px">商品·订单·售后（需资质审核）</td>
+  </tr>
+  <tr style="background:#f9f9f9">
+    <td style="padding:10px"><strong>快手小店</strong></td>
+    <td style="padding:10px">快手电商API</td>
+    <td style="padding:10px"><span style="background:#E74C3C;color:white;padding:2px 8px;border-radius:10px">较难</span></td>
+    <td style="padding:10px">商品·订单·售后（需商家资质）</td>
+  </tr>
+</table>
+</div>
+
+<div class="section">
+<h3>插件架构</h3>
+<div style="background:#f5f5f5;padding:20px;border-radius:8px;font-family:monospace;font-size:12px">
+<pre>
+plugins/
+├── platform-core/           # 平台插件基类
+│   ├── PlatformPlugin.ts   # 抽象基类，定义标准接口
+│   └── types.ts            # 商品/订单数据类型
+├── taobao/                 # 淘宝/天猫插件
+│   ├── index.ts
+│   ├── auth.ts             # 授权流程
+│   ├── product.ts          # 商品API
+│   └── order.ts            # 订单API
+├── jd/                     # 京东插件
+├── pinduoduo/              # 拼多多插件
+├── douyin/                 # 抖音小店插件
+└── kuaishou/               # 快手小店插件
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h3>统一数据模型</h3>
+<div style="background:#f5f5f5;padding:15px;border-radius:8px;font-family:monospace;font-size:12px">
+<pre>
+// 各平台数据统一转换为标准格式
+interface StandardProduct {
+  platform: 'taobao' | 'jd' | 'pdd' | 'douyin' | 'kuaishou';
+  platformProductId: string;  // 平台原始商品ID
+  title: string;
+  price: number;
+  stock: number;
+  sales: number;            // 销量
+  images: string[];
+  category: string;
+  shopName: string;
+  // ... 其他字段
+}
+
+interface StandardOrder {
+  platform: string;
+  orderId: string;
+  status: 'pending' | 'paid' | 'shipped' | 'completed' | 'refunded';
+  items: OrderItem[];
+  totalAmount: number;
+  // ...
+}
+</pre>
+</div>
+</div>
+
+<p style="text-align:center;margin-top:15px;font-size:13px;color:#666">
+  回复"继续"进入下一部分
+</p>

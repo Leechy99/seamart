@@ -1,0 +1,86 @@
+<h2>🦞 小龙虾电商版 - 技术架构</h2>
+<p class="subtitle">U盘便携部署 · 五大平台支持</p>
+
+<div class="section">
+<h3>技术栈</h3>
+<div class="pros-cons">
+  <div class="pros">
+    <h4>选型</h4>
+    <ul>
+      <li><strong>运行时</strong>：Node.js 24 (OpenClaw要求)</li>
+      <li><strong>数据库</strong>：SQLite (单文件，便携)</li>
+      <li><strong>AI模型</strong>：MiniMax / Kimi API</li>
+      <li><strong>插件架构</strong>：OpenClaw Plugin SDK</li>
+      <li><strong>打包方案</strong>：pkg / nexe (Node.js单文件打包)</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>备选</h4>
+    <ul>
+      <li>Python版可选，但OpenClaw官方是Node.js</li>
+      <li>如需更强数据库可加PostgreSQL便携版</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h3>模块分层</h3>
+<div style="background:#f5f5f5;padding:20px;border-radius:8px;font-family:monospace;font-size:12px">
+<pre>
+┌─────────────────────────────────────────────┐
+│           🖥️ 用户交互层                       │
+│    浏览器Dashboard / 命令行 / 聊天界面         │
+├─────────────────────────────────────────────┤
+│           🚪 OpenClaw Gateway                │
+│    频道接入 · 会话管理 · 路由                  │
+├─────────────────────────────────────────────┤
+│         🦞 电商技能包 (Ecommerce Skills)     │
+│  ┌─────────┬─────────┬─────────┬─────────┐  │
+│  │商品管理  │ 订单处理 │ 数据采集 │ 数据分析 │  │
+│  └─────────┴─────────┴─────────┴─────────┘  │
+├─────────────────────────────────────────────┤
+│         🔌 平台插件层 (Platform Plugins)     │
+│  ┌───────┬───────┬───────┬───────┬───────┐  │
+│  │淘宝/天猫│ 京东  │ 拼多多 │ 抖音  │ 快手  │  │
+│  └───────┴───────┴───────┴───────┴───────┘  │
+├─────────────────────────────────────────────┤
+│         💾 数据层 (SQLite)                  │
+│  商品表 · 订单表 · 价格历史 · 用户表            │
+├─────────────────────────────────────────────┤
+│         🤖 AI模型层 (MiniMax / Kimi)        │
+└─────────────────────────────────────────────┘
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h3>数据流向</h3>
+<div style="display:flex;align-items:center;justify-content:center;padding:15px;background:#f9f9f9;border-radius:8px">
+<div style="display:flex;align-items:center;gap:20px;font-size:14px">
+  <div style="text-align:center">
+    <div style="background:#FF6B35;color:white;padding:10px 15px;border-radius:8px">📦 平台API</div>
+    <div style="margin-top:5px">获取商品/订单</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#4A90D9;color:white;padding:10px 15px;border-radius:8px">🔌 平台插件</div>
+    <div style="margin-top:5px">数据抓取/清洗</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#50C878;color:white;padding:10px 15px;border-radius:8px">💾 SQLite</div>
+    <div style="margin-top:5px">本地存储</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#9B59B6;color:white;padding:10px 15px;border-radius:8px">🤖 AI分析</div>
+    <div style="margin-top:5px">智能处理</div>
+  </div>
+</div>
+</div>
+</div>
+
+<p style="text-align:center;margin-top:15px;font-size:13px;color:#666">
+  请查看以上架构设计，回复"可以"或提出修改意见
+</p>

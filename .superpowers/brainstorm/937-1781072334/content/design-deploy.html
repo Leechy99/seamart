@@ -1,0 +1,82 @@
+<h2>💾 U盘便携部署方案</h2>
+<p class="subtitle">插入即用，无需安装</p>
+
+<div class="section">
+<h3>目录结构</h3>
+<div style="background:#1a1a2e;color:#0f0;padding:20px;border-radius:8px;font-family:monospace;font-size:12px">
+<pre>
+E:/xiaolongxia/           ← U盘根目录
+│
+├── 🚀 start.bat          ← 双击启动（Windows）
+├── 🚀 start.sh           ← 启动脚本（Mac/Linux）
+│
+├── 📁 app/               ← 应用程序
+│   ├── openclaw.exe     ← 打包后的主程序
+│   ├── resources/        ← 静态资源
+│   └── node_modules/     ← 依赖（如果没打包）
+│
+├── 📁 data/              ← 数据目录
+│   └── openclaw.db      ← SQLite数据库（所有数据）
+│
+├── 📁 config/            ← 配置目录
+│   └── settings.json    ← 用户配置（API密钥等）
+│
+└── 📁 logs/              ← 日志目录
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h3>启动流程</h3>
+<div style="display:flex;align-items:center;justify-content:center;padding:15px;background:#f9f9f9;border-radius:8px">
+<div style="display:flex;align-items:center;gap:15px;font-size:13px">
+  <div style="text-align:center">
+    <div style="background:#3498DB;color:white;padding:10px 15px;border-radius:8px">1️⃣ 插入U盘</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#3498DB;color:white;padding:10px 15px;border-radius:8px">2️⃣ 双击start.bat</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#3498DB;color:white;padding:10px 15px;border-radius:8px">3️⃣ 自动打开浏览器</div>
+  </div>
+  <div style="font-size:20px">→</div>
+  <div style="text-align:center">
+    <div style="background:#50C878;color:white;padding:10px 15px;border-radius:8px">✅ 开始使用</div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3>打包工具</h3>
+<div class="pros-cons">
+  <div class="pros">
+    <h4>pkg（推荐）</h4>
+    <ul>
+      <li>成熟稳定</li>
+      <li>支持Windows/Mac/Linux</li>
+      <li>配置简单</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>nexe</h4>
+    <ul>
+      <li>可打包Node.js本身</li>
+      <li>但Windows支持较差</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h3>配置持久化</h3>
+<div style="background:#f5f5f5;padding:15px;border-radius:8px">
+<p>用户配置（API密钥、平台授权等）保存在U盘的 <code>config/settings.json</code>，插入任意电脑都能无缝使用。</p>
+</div>
+</div>
+
+<p style="text-align:center;margin-top:15px;font-size:13px;color:#666">
+  回复"继续"进入下一部分
+</p>

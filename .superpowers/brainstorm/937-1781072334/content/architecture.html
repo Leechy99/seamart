@@ -1,0 +1,84 @@
+<h2>🦞 小龙虾电商版 - 系统架构</h2>
+<p class="subtitle">基于 OpenClaw 定制的电商AI助手 · U盘便携部署</p>
+
+<div class="section">
+<h3>整体架构</h3>
+<div style="display:flex;align-items:center;justify-content:center;padding:20px;background:#f5f5f5;border-radius:8px;font-family:monospace;font-size:13px;line-height:1.8">
+<pre style="margin:0">
+                    ┌─────────────────────────────────────────────┐
+                    │              🖥️ 用户终端 (任意电脑)              │
+                    │         插入U盘 → 双击运行 → 浏览器打开          │
+                    └─────────────────┬───────────────────────────┘
+                                      │ USB
+                    ┌─────────────────▼───────────────────────────┐
+                    │     💾 U盘 (Portable Environment)           │
+                    │  ┌─────────────────────────────────────┐   │
+                    │  │  🐚 OpenClaw Gateway               │   │
+                    │  │  ┌─────────────────────────────┐    │   │
+                    │  │  │  🦞 小龙虾电商技能包          │    │   │
+                    │  │  │  ├─ 📦 商品管理 Skill        │    │   │
+                    │  │  │  ├─ 📋 订单处理 Skill        │    │   │
+                    │  │  │  ├─ 🔍 数据采集 Skill        │    │   │
+                    │  │  │  └─ 📊 数据分析 Skill        │    │   │
+                    │  │  └─────────────────────────────┘    │   │
+                    │  │  ┌─────────────────────────────┐    │   │
+                    │  │  │  🔌 平台插件 (Platforms)    │    │   │
+                    │  │  │  淘宝·京东·拼多多·抖音·快手   │    │   │
+                    │  │  └─────────────────────────────┘    │   │
+                    │  └─────────────────────────────────────┘   │
+                    │  ┌─────────────────────────────────────┐   │
+                    │  │  🗄️ SQLite 数据库 (单文件)          │   │
+                    │  └─────────────────────────────────────┘   │
+                    │  ┌─────────────────────────────────────┐   │
+                    │  │  🤖 AI 模型层                       │   │
+                    │  │  MiniMax / Kimi (API调用)          │   │
+                    │  └─────────────────────────────────────┘   │
+                    └─────────────────────────────────────────────┘
+</pre>
+</div>
+</div>
+
+<div class="section">
+<h3>技能包详情</h3>
+<div class="cards">
+  <div class="card">
+    <div class="card-body">
+      <h3>📦 商品管理</h3>
+      <p>商品上架/下架、批量编辑、库存管理、价格调整、图片管理</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h3>📋 订单处理</h3>
+      <p>订单拉取、状态同步、发货处理、退换货、异常订单监控</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h3>🔍 数据采集</h3>
+      <p>竞品价格监控、商品数据抓取、用户评价采集、趋势追踪</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <h3>📊 数据分析</h3>
+      <p>销售报表、利润分析、爆款预测、用户画像、营销效果</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="section">
+<h3>平台集成</h3>
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+  <div style="background:#FF6B35;color:white;padding:8px 16px;border-radius:20px;font-weight:bold">淘宝/天猫</div>
+  <div style="background:#E31937;color:white;padding:8px 16px;border-radius:20px;font-weight:bold">京东</div>
+  <div style="background:#D0181A;color:white;padding:8px 16px;border-radius:20px;font-weight:bold">拼多多</div>
+  <div style="background:#FE7D3C;color:white;padding:8px 16px;border-radius:20px;font-weight:bold">抖音小店</div>
+  <div style="background:#FF4906;color:white;padding:8px 16px;border-radius:20px;font-weight:bold">快手小店</div>
+</div>
+</div>
+
+<p style="text-align:center;margin-top:20px;color:#666;font-size:13px">
+  点击右上角"选项"进入下一问题，或在终端回复继续讨论
+</p>
