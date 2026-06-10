@@ -4,7 +4,8 @@
       "Bash(dir \"d:\\\\dataFile\\\\OpenClaw\")",
       "WebSearch",
       "mcp__plugin_ecc_exa__web_search_exa",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(npm test *)"
     ]
   }
 }

@@ -1,4 +1,5 @@
 import { getDb, closeDb, runMigrations } from '../db';
+import type { SqlValue } from 'sql.js';
 
 beforeAll(async () => {
   process.env.NODE_ENV = 'test';
@@ -14,7 +15,7 @@ test('creates products and orders tables', async () => {
   const tables = db.exec(
     "SELECT name FROM sqlite_master WHERE type='table'"
   );
-  const tableNames = tables[0]?.values.map((r: any) => r[0]).sort();
+  const tableNames = tables[0]?.values.map((r: SqlValue[]) => r[0]).sort();
   expect(tableNames).toContain('products');
   expect(tableNames).toContain('orders');
   expect(tableNames).toContain('price_history');

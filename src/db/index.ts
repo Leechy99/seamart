@@ -42,8 +42,20 @@ export async function closeDb(): Promise<void> {
 export async function runMigrations(): Promise<void> {
   const database = await getDb();
   const schemaPath = path.join(__dirname, 'schema.sql');
-  const sql = fs.readFileSync(schemaPath, 'utf-8');
-  database.run(sql);
+
+  let sql: string;
+  try {
+    sql = fs.readFileSync(schemaPath, 'utf-8');
+  } catch (err) {
+    throw new Error(`Failed to read schema file at ${schemaPath}: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
+  try {
+    database.run(sql);
+  } catch (err) {
+    throw new Error(`Failed to run migrations: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
   // Auto-save after migrations
   if (dbPath && db) {
     const data = db.export();
