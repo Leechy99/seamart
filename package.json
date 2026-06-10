@@ -11,10 +11,10 @@
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
     "test": "jest",
-    "pack:win": "pkg . --output dist/xiaolongxia.exe --targets win-x64",
-    "pack:mac": "pkg . --output dist/xiaolongxia-mac --targets macos-x64",
-    "pack:linux": "pkg . --output dist/xiaolongxia-linux --targets linux-x64",
-    "pack": "npm run build && pkg . --output dist/xiaolongxia.exe --targets win-x64 --public"
+    "pack:win": "pkg . --output xiaolongxia.exe --targets win-x64",
+    "pack:mac": "pkg . --output xiaolongxia-mac --targets macos-x64",
+    "pack:linux": "pkg . --output xiaolongxia-linux --targets linux-x64",
+    "pack": "npm run build && pkg . --output xiaolongxia.exe --targets win-x64 --public"
   },
   "pkg": {
     "scripts": ["dist/**/*.js"],
