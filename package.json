@@ -11,7 +11,16 @@
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
     "test": "jest",
-    "pack": "pkg . --output dist/xiaolongxia.exe --targets node24-win-x64"
+    "pack:win": "pkg . --output dist/xiaolongxia.exe --targets win-x64",
+    "pack:mac": "pkg . --output dist/xiaolongxia-mac --targets macos-x64",
+    "pack:linux": "pkg . --output dist/xiaolongxia-linux --targets linux-x64",
+    "pack": "npm run build && pkg . --output dist/xiaolongxia.exe --targets win-x64 --public"
+  },
+  "pkg": {
+    "scripts": ["dist/**/*.js"],
+    "assets": ["src/db/schema.sql", "data/**", "config/**"],
+    "targets": ["win-x64"],
+    "outputPath": "dist"
   },
   "dependencies": {
     "sql.js": "^1.10.0"
