@@ -3,7 +3,7 @@ import * as path from 'path';
 import { runMigrations, closeDb } from './db';
 import { initModelProviders } from './ai/ModelManager';
 import { pluginRegistry } from './plugins/PluginRegistry';
-import { bootstrapApp } from './App';
+import { bootstrapApp, getServer } from './App';
 
 async function main(): Promise<void> {
   // Ensure data directory exists on USB drive
@@ -37,7 +37,11 @@ async function main(): Promise<void> {
 }
 
 process.on('SIGINT', async () => {
-  console.log('\nShutting down...');
+  console.warn('\nShutting down...');
+  const server = getServer();
+  if (server) {
+    server.close();
+  }
   await closeDb();
   process.exit(0);
 });
