@@ -5,6 +5,7 @@ import { orderRepository } from './ecommerce/OrderRepository';
 import { pluginRegistry } from './plugins/PluginRegistry';
 import { modelManager } from './ai/ModelManager';
 import { ChatMessage } from './ai/interfaces';
+import { isOrderStatus } from './plugins/platform-core/types';
 
 let _server: http.Server | null = null;
 
@@ -51,8 +52,14 @@ export async function bootstrapApp(): Promise<http.Server> {
 
       // POST /api/products/sync
       if (pathname === '/api/products/sync' && req.method === 'POST') {
-        const body = await parseBody(req);
-        const { platform } = JSON.parse(body) as { platform?: string };
+        let body: { platform?: string };
+        try {
+          body = JSON.parse(await parseBody(req));
+        } catch {
+          sendJson(res, 400, { success: false, error: 'Invalid JSON body' });
+          return;
+        }
+        const { platform } = body;
         if (!platform) {
           sendJson(res, 400, { success: false, error: 'platform is required' });
           return;
@@ -74,19 +81,22 @@ export async function bootstrapApp(): Promise<http.Server> {
       if (pathname === '/api/orders' && req.method === 'GET') {
         const platform = url.searchParams.get('platform') || undefined;
         const status = url.searchParams.get('status') || undefined;
-        const orders = await orderRepository.findAll(platform, status as any);
+        const orders = await orderRepository.findAll(platform, status && isOrderStatus(status) ? status : undefined);
         sendJson(res, 200, { success: true, data: orders });
         return;
       }
 
       // POST /api/ai/chat
       if (pathname === '/api/ai/chat' && req.method === 'POST') {
-        const body = await parseBody(req);
-        const { provider, messages } = JSON.parse(body) as {
-          provider: string;
-          messages: ChatMessage[];
-        };
-        if (!provider || !messages) {
+        let body: { provider?: string; messages?: unknown };
+        try {
+          body = JSON.parse(await parseBody(req));
+        } catch {
+          sendJson(res, 400, { success: false, error: 'Invalid JSON body' });
+          return;
+        }
+        const { provider, messages } = body;
+        if (!provider || !Array.isArray(messages)) {
           sendJson(res, 400, { success: false, error: 'provider and messages are required' });
           return;
         }
