@@ -1,8 +1,11 @@
 {
   "name": "xiaolongxia",
   "version": "1.0.0",
-  "description": "小龙虾电商版 - 便携式电商AI助手",
+  "description": "小龙虾电商版 - 基于 OpenClaw 的便携式电商 AI 助手",
   "main": "dist/index.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
@@ -16,7 +19,7 @@
   "devDependencies": {
     "typescript": "^5.4.0",
     "ts-node": "^10.9.2",
-    "pkg": "^5.8.1",
+    "pkg": "5.8.1",
     "@types/node": "^20.0.0",
     "@types/sql.js": "^1.4.9",
     "jest": "^29.7.0",
