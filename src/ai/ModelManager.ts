@@ -1,4 +1,4 @@
-import { ModelProvider, ChatMessage, ChatCompletionResponse } from './interfaces';
+import { AIError, ModelProvider, ChatMessage, ChatCompletionResponse } from './interfaces';
 import { MiniMaxProvider } from './providers/MiniMaxProvider';
 import { KimiProvider } from './providers/KimiProvider';
 import { getDb } from '../db';
@@ -38,8 +38,8 @@ export class ModelManager {
 
   async chat(provider: string, messages: ChatMessage[]): Promise<ChatCompletionResponse> {
     const p = this.providers.get(provider);
-    if (!p) throw new Error(`Unknown provider: ${provider}`);
-    if (!p.isConfigured()) throw new Error(`Provider ${provider} not configured`);
+    if (!p) throw new AIError(`Unknown provider: ${provider}`, provider);
+    if (!p.isConfigured()) throw new AIError(`Provider ${provider} not configured`, provider);
     return p.chat(messages);
   }
 }
