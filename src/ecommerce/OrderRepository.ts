@@ -1,12 +1,16 @@
 import { getDb } from '../db';
 import { StandardOrder, OrderStatus } from '../plugins/platform-core/types';
 
+function esc(str: string): string {
+  return str.replace(/'/g, "''");
+}
+
 export class OrderRepository {
   async upsert(order: StandardOrder): Promise<number> {
     const db = await getDb();
 
     const existing = db.exec(
-      `SELECT id FROM orders WHERE platform = '${order.platform}' AND order_id = '${order.orderId}'`
+      `SELECT id FROM orders WHERE platform = '${esc(order.platform)}' AND order_id = '${esc(order.orderId)}'`
     );
 
     const receiverInfoJson = JSON.stringify(order.receiverInfo).replace(/'/g, "''");
@@ -30,8 +34,8 @@ export class OrderRepository {
       db.run(`
         INSERT INTO orders (platform, order_id, status, total_amount, buyer_nick, receiver_info, items, created_at)
         VALUES (
-          '${order.platform}',
-          '${order.orderId}',
+          '${esc(order.platform)}',
+          '${esc(order.orderId)}',
           '${order.status}',
           ${order.totalAmount},
           '${order.buyerNick.replace(/'/g, "''")}',
@@ -49,7 +53,7 @@ export class OrderRepository {
     const db = await getDb();
     let sql = 'SELECT * FROM orders';
     const conditions: string[] = [];
-    if (platform) conditions.push(`platform = '${platform}'`);
+    if (platform) conditions.push(`platform = '${esc(platform)}'`);
     if (status) conditions.push(`status = '${status}'`);
     if (conditions.length) sql += ' WHERE ' + conditions.join(' AND ');
     sql += ' ORDER BY created_at DESC';

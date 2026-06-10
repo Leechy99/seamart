@@ -1,13 +1,17 @@
 import { getDb } from '../db';
 import { StandardProduct } from '../plugins/platform-core/types';
 
+function esc(str: string): string {
+  return str.replace(/'/g, "''");
+}
+
 export class ProductRepository {
   async upsert(product: StandardProduct): Promise<number> {
     const db = await getDb();
 
     // Check if exists
     const existing = db.exec(
-      `SELECT id FROM products WHERE platform = '${product.platform}' AND platform_product_id = '${product.platformProductId}'`
+      `SELECT id FROM products WHERE platform = '${esc(product.platform)}' AND platform_product_id = '${esc(product.platformProductId)}'`
     );
 
     if (existing[0]?.values.length) {
@@ -31,8 +35,8 @@ export class ProductRepository {
       db.run(`
         INSERT INTO products (platform, platform_product_id, title, price, stock, sales, images, category, shop_name)
         VALUES (
-          '${product.platform}',
-          '${product.platformProductId}',
+          '${esc(product.platform)}',
+          '${esc(product.platformProductId)}',
           '${product.title.replace(/'/g, "''")}',
           ${product.price},
           ${product.stock},
@@ -52,7 +56,7 @@ export class ProductRepository {
   async findAll(platform?: string): Promise<StandardProduct[]> {
     const db = await getDb();
     const sql = platform
-      ? `SELECT * FROM products WHERE platform = '${platform}' ORDER BY updated_at DESC`
+      ? `SELECT * FROM products WHERE platform = '${esc(platform)}' ORDER BY updated_at DESC`
       : `SELECT * FROM products ORDER BY updated_at DESC`;
     const result = db.exec(sql);
     if (!result[0]) return [];
