@@ -12,12 +12,6 @@ export class TaobaoPlugin extends PlatformPlugin {
   readonly platform = 'taobao';
   readonly displayName = '淘宝/天猫';
 
-  private getConfig(): TaobaoConfig | null {
-    // Synchronous helper — sql.js getDb is async so we wrap
-    // Note: in practice we'd use a cache, but for MVP return null if not found
-    return null; // Will be loaded from DB in async methods
-  }
-
   private async loadConfig(): Promise<TaobaoConfig | null> {
     const db = await getDb();
     const result = db.exec(
