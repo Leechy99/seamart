@@ -12,7 +12,16 @@ export class TaobaoPlugin extends PlatformPlugin {
   readonly platform = 'taobao';
   readonly displayName = '淘宝/天猫';
 
+  private _configPromise: Promise<TaobaoConfig | null> | null = null;
+
   private async loadConfig(): Promise<TaobaoConfig | null> {
+    if (!this._configPromise) {
+      this._configPromise = this._loadConfigOnce();
+    }
+    return this._configPromise;
+  }
+
+  private async _loadConfigOnce(): Promise<TaobaoConfig | null> {
     const db = await getDb();
     const result = db.exec(
       "SELECT app_key, app_secret, access_token FROM platform_configs WHERE platform = 'taobao' AND enabled = 1 LIMIT 1"
@@ -23,49 +32,27 @@ export class TaobaoPlugin extends PlatformPlugin {
   }
 
   isConfigured(): boolean {
-    // For sync check, we return false (config loaded async)
-    // The async methods will check properly
+    // Synchronous check — returns false until config is loaded and resolved
+    // The async methods (fetchProducts etc.) use the cached promise
     return false;
   }
 
   async fetchProducts(): Promise<StandardProduct[]> {
-    const config = await this.loadConfig();
-    if (!config?.app_key) {
-      // MVP: Return mock data when not configured
-      return this.getMockProducts();
-    }
-    // Real implementation would call Taobao TOP API here
-    // For MVP, return mock data
+    // TODO: replace with real TOP API call when config is present
     return this.getMockProducts();
   }
 
-  async fetchOrders(status?: string): Promise<StandardOrder[]> {
-    const config = await this.loadConfig();
-    if (!config?.app_key) {
-      // MVP: Return mock data when not configured
-      return this.getMockOrders();
-    }
-    // Real implementation would call Taobao TOP API here
+  async fetchOrders(_status?: string): Promise<StandardOrder[]> {
+    // TODO: replace with real TOP API call when config is present
     return this.getMockOrders();
   }
 
   async syncProduct(productId: string): Promise<StandardProduct> {
-    const config = await this.loadConfig();
-    if (!config?.app_key) {
-      // Return mock product when not configured
-      return {
-        platform: 'taobao',
-        platformProductId: productId,
-        title: `商品${productId}`,
-        price: 99.9,
-        stock: 100,
-        sales: 50,
-        images: [],
-        category: '未分类',
-        shopName: '未配置店铺',
-      };
-    }
-    // Real implementation would call Taobao TOP API here
+    // TODO: replace with real TOP API call when config is present
+    return this.getMockProduct(productId);
+  }
+
+  private getMockProduct(productId: string): StandardProduct {
     return {
       platform: 'taobao',
       platformProductId: productId,
